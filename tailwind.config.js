@@ -32,7 +32,7 @@ module.exports = {
           80: "#1F2937",
           90: "#111827",
         },
-        casablanca: "var(--color-casablanca)",
+        jaffa: "var(--color-jaffa)",
         aubergine: "var(--color-aubergine)",
       },
       borderRadius: {
