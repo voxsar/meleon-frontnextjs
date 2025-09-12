@@ -19,10 +19,17 @@ const PaymentWrapper: React.FC<PaymentWrapperProps> = ({ cart, children }) => {
     (s) => s.status === "pending"
   )
 
+  const nonStripeProviders = [
+    "pp_bank_transfer",
+    "pp_lankaqr",
+    "pp_cod",
+  ]
+
   if (
     isStripe(paymentSession?.provider_id) &&
     paymentSession &&
-    stripePromise
+    stripePromise &&
+    !nonStripeProviders.includes(paymentSession.provider_id)
   ) {
     return (
       <StripeWrapper

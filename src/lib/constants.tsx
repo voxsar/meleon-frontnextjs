@@ -1,9 +1,10 @@
 import React from "react"
-import { CreditCard } from "@medusajs/icons"
+import { Buildings, Cash, CreditCard } from "@medusajs/icons"
 
 import Ideal from "@modules/common/icons/ideal"
 import Bancontact from "@modules/common/icons/bancontact"
 import PayPal from "@modules/common/icons/paypal"
+import QrIcon from "@modules/common/icons/qr"
 
 /* Map of payment provider_id to their title and icon. Add in any payment providers you want to use. */
 export const paymentInfoMap: Record<
@@ -29,6 +30,18 @@ export const paymentInfoMap: Record<
   pp_system_default: {
     title: "Manual Payment",
     icon: <CreditCard />,
+  },
+  pp_bank_transfer: {
+    title: "Bank Transfer",
+    icon: <Buildings />,
+  },
+  pp_lankaqr: {
+    title: "LANKAQR",
+    icon: <QrIcon />,
+  },
+  pp_cod: {
+    title: "Cash on Delivery",
+    icon: <Cash />,
   },
   // Add more payment providers here
 }

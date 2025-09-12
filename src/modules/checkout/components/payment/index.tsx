@@ -10,6 +10,9 @@ import PaymentContainer, {
   StripeCardContainer,
 } from "@modules/checkout/components/payment-container"
 import Divider from "@modules/common/components/divider"
+import BankTransferForm from "./bank-transfer-form"
+import QRPaymentForm from "./qr-payment-form"
+import CODForm from "./cod-form"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
 
@@ -158,7 +161,19 @@ const Payment = ({
                         paymentInfoMap={paymentInfoMap}
                         paymentProviderId={paymentMethod.id}
                         selectedPaymentOptionId={selectedPaymentMethod}
-                      />
+                      >
+                        {selectedPaymentMethod === paymentMethod.id && (
+                          <>
+                            {paymentMethod.id === "pp_bank_transfer" && (
+                              <BankTransferForm />
+                            )}
+                            {paymentMethod.id === "pp_lankaqr" && (
+                              <QRPaymentForm />
+                            )}
+                            {paymentMethod.id === "pp_cod" && <CODForm />}
+                          </>
+                        )}
+                      </PaymentContainer>
                     )}
                   </div>
                 ))}
