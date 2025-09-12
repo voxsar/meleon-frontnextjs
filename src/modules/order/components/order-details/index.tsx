@@ -1,12 +1,14 @@
 import { HttpTypes } from "@medusajs/types"
 import { Text } from "@medusajs/ui"
+import OrderTimeline from "@modules/order/components/order-timeline"
 
 type OrderDetailsProps = {
   order: HttpTypes.StoreOrder
   showStatus?: boolean
+  showTimeline?: boolean
 }
 
-const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
+const OrderDetails = ({ order, showStatus, showTimeline }: OrderDetailsProps) => {
   const formatStatus = (str: string) => {
     const formatted = str.split("_").join(" ")
 
@@ -35,9 +37,9 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
         Order number: <span data-testid="order-id">{order.display_id}</span>
       </Text>
 
-      <div className="flex items-center text-compact-small gap-x-4 mt-4">
+      <div className="flex flex-col text-compact-small gap-y-4 mt-4">
         {showStatus && (
-          <>
+          <div className="flex items-center gap-x-4">
             <Text>
               Order status:{" "}
               <span className="text-ui-fg-subtle " data-testid="order-status">
@@ -53,8 +55,9 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
                 {formatStatus(order.payment_status)}
               </span>
             </Text>
-          </>
+          </div>
         )}
+        {showTimeline && <OrderTimeline status={order.fulfillment_status} />}
       </div>
     </div>
   )
