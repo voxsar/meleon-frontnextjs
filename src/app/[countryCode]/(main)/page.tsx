@@ -1,11 +1,13 @@
 import { Metadata } from "next"
 
 import FeaturedProducts from "@modules/home/components/featured-products"
+import PromoHero from "@modules/home/components/promo-hero"
 import Hero from "@modules/home/components/hero"
 import { getCategoryByHandle } from "@lib/data/categories"
 import PromoBanner from "@modules/home/components/promo-banner"
 import { listCollections } from "@lib/data/collections"
 import { getRegion } from "@lib/data/regions"
+import { getPromo } from "@lib/data/promo"
 
 export const metadata: Metadata = {
   title: "Medusa Next.js Starter Template",
@@ -21,6 +23,7 @@ export default async function Home(props: {
   const { countryCode } = params
 
   const region = await getRegion(countryCode)
+  const promo = await getPromo()
 
   const categories = await Promise.all([
     getCategoryByHandle(["formal"]),
@@ -39,6 +42,7 @@ export default async function Home(props: {
 
   return (
     <>
+      <PromoHero {...promo} />
       <Hero />
       <PromoBanner />
       <div className="py-12">
