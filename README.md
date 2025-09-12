@@ -96,6 +96,15 @@ yarn dev
 
 Your site is now running at http://localhost:8000!
 
+### Styling and color palette
+
+The project defines custom Tailwind tokens for brand colors:
+
+- `casablanca` (`#f0b253`)
+- `aubergine` (`#372528`)
+
+Use them via classes like `bg-casablanca` and `text-aubergine`, or reference the CSS variables `--color-casablanca` and `--color-aubergine` in `src/styles/variables.css`.
+
 # Payment integrations
 
 By default this starter supports the following payment integrations
