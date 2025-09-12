@@ -100,10 +100,10 @@ Your site is now running at http://localhost:8000!
 
 The project defines custom Tailwind tokens for brand colors:
 
-- `casablanca` (`#f0b253`)
+- `jaffa` (`#f0b253`)
 - `aubergine` (`#372528`)
 
-Use them via classes like `bg-casablanca` and `text-aubergine`, or reference the CSS variables `--color-casablanca` and `--color-aubergine` in `src/styles/variables.css`.
+Use them via classes like `bg-jaffa` and `text-aubergine`, or reference the CSS variables `--color-jaffa` and `--color-aubergine` in `src/styles/variables.css`.
 
 # Payment integrations
 
