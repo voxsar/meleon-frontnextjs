@@ -1,5 +1,3 @@
-const path = require("path")
-
 module.exports = {
   darkMode: "class",
   presets: [require("@medusajs/ui-preset")],
@@ -40,6 +38,11 @@ module.exports = {
           mojo: "var(--color-mojo)",
           tuscany: "var(--color-tuscany)",
         },
+
+        jaffa: "var(--color-jaffa)",
+        aubergine: "var(--color-aubergine)",
+      },
+
       borderRadius: {
         none: "0px",
         soft: "2px",
