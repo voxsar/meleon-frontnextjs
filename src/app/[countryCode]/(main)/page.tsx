@@ -3,6 +3,8 @@ import { Metadata } from "next"
 import FeaturedProducts from "@modules/home/components/featured-products"
 import Hero from "@modules/home/components/hero"
 import { getCategoryByHandle } from "@lib/data/categories"
+import PromoBanner from "@modules/home/components/promo-banner"
+import { listCollections } from "@lib/data/collections"
 import { getRegion } from "@lib/data/regions"
 
 export const metadata: Metadata = {
@@ -38,6 +40,7 @@ export default async function Home(props: {
   return (
     <>
       <Hero />
+      <PromoBanner />
       <div className="py-12">
         <ul className="flex flex-col gap-x-6">
           <FeaturedProducts categories={validCategories} region={region} />
