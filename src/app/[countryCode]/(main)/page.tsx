@@ -2,7 +2,7 @@ import { Metadata } from "next"
 
 import FeaturedProducts from "@modules/home/components/featured-products"
 import Hero from "@modules/home/components/hero"
-import { listCollections } from "@lib/data/collections"
+import { getCategoryByHandle } from "@lib/data/categories"
 import { getRegion } from "@lib/data/regions"
 
 export const metadata: Metadata = {
@@ -20,11 +20,18 @@ export default async function Home(props: {
 
   const region = await getRegion(countryCode)
 
-  const { collections } = await listCollections({
-    fields: "id, handle, title",
-  })
+  const categories = await Promise.all([
+    getCategoryByHandle(["formal"]),
+    getCategoryByHandle(["casual"]),
+    getCategoryByHandle(["apparel-essentials"]),
+  ])
 
-  if (!collections || !region) {
+  const validCategories = categories.filter(
+    (category): category is Exclude<typeof category, undefined | null> =>
+      Boolean(category)
+  )
+
+  if (!region) {
     return null
   }
 
@@ -33,7 +40,7 @@ export default async function Home(props: {
       <Hero />
       <div className="py-12">
         <ul className="flex flex-col gap-x-6">
-          <FeaturedProducts collections={collections} region={region} />
+          <FeaturedProducts categories={validCategories} region={region} />
         </ul>
       </div>
     </>
