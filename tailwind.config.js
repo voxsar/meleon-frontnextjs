@@ -34,6 +34,8 @@ module.exports = {
           80: "#1F2937",
           90: "#111827",
         },
+        casablanca: "var(--color-casablanca)",
+        aubergine: "var(--color-aubergine)",
       },
       borderRadius: {
         none: "0px",
